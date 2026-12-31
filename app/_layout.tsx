@@ -49,8 +49,10 @@ function RootLayoutNav() {
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
       <Stack>
-        <Stack.Screen name="index" options={{ title: 'Trip Interview' }} />
+        <Stack.Screen name="index" options={{ title: 'Trip Basics' }} />
+        <Stack.Screen name="style" options={{ title: 'Travel Style' }} />
         <Stack.Screen name="dna" options={{ title: 'Traveller DNA' }} />
+        <Stack.Screen name="considerations" options={{ title: 'Special Considerations' }} />
         <Stack.Screen name="proposal" options={{ title: 'AI Journey' }} />
         <Stack.Screen name="editor" options={{ title: 'Journey Editor' }} />
         <Stack.Screen name="booking" options={{ title: 'Booking' }} />

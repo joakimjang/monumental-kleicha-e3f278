@@ -3,17 +3,29 @@ import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import { Text, View } from '@/components/Themed';
 import ScreenHeader, { ACCENT } from '@/components/ScreenHeader';
-import { trip, won } from '@/lib/trip';
+import { cartItems, ITINERARY_CATEGORY, cartSelected, setCartSelected } from '@/lib/cart';
+import { won } from '@/lib/trip';
 
 // TODO: replace trip.products with real supplier search results (flights,
 // rail/bus/metro/rental car, hotels, tours, tickets) from the booking
 // partner's API, matched to the saved itinerary.
+const categories = [...new Set(cartItems.map((p) => p.category))];
+
 export default function BookingScreen() {
-  const [selected, setSelected] = useState(trip.products.map((p) => p.selected));
-  const total = trip.products.reduce((sum, p, i) => (selected[i] ? sum + p.price : sum), 0);
+  const [selected, setSelected] = useState(cartSelected);
+  const total = cartItems.reduce((sum, p, i) => (selected[i] ? sum + p.price : sum), 0);
   const count = selected.filter(Boolean).length;
 
-  const categories = [...new Set(trip.products.map((p) => p.category))];
+  function toggle(i: number) {
+    const cat = cartItems[i].category;
+    const next = selected.map((v, j) => {
+      if (j === i) return cat === ITINERARY_CATEGORY ? true : !v;
+      if (cat === ITINERARY_CATEGORY && cartItems[j].category === ITINERARY_CATEGORY) return false;
+      return v;
+    });
+    setSelected(next);
+    setCartSelected(next);
+  }
 
   return (
     <View style={{ flex: 1 }}>
@@ -21,18 +33,14 @@ export default function BookingScreen() {
         <ScreenHeader
           eyebrow="STEP 5 · BOOKING"
           title="필요한 상품을 골라주세요"
-          lede="이동수단 · 호텔 · 투어/액티비티 · 입장권을 한 번에 담아 예약할 수 있어요."
+          lede="추천 일정 하나와, 이동수단·호텔·투어/액티비티·입장권을 한 번에 담아 예약할 수 있어요."
         />
         {categories.map((cat) => (
           <View key={cat}>
             <Text style={styles.catLabel}>{cat}</Text>
-            {trip.products.map((p, i) =>
+            {cartItems.map((p, i) =>
               p.category === cat ? (
-                <Pressable
-                  key={i}
-                  style={[styles.card, selected[i] && styles.cardSelected]}
-                  onPress={() => setSelected((s) => s.map((v, j) => (j === i ? !v : v)))}
-                >
+                <Pressable key={i} style={[styles.card, selected[i] && styles.cardSelected]} onPress={() => toggle(i)}>
                   <Text style={styles.chk}>{selected[i] ? '✓' : ''}</Text>
                   <Text style={styles.icon}>{p.icon}</Text>
                   <View style={{ flex: 1 }}>

@@ -2,9 +2,9 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View as RNView } from 'react-native';
 import { Text, View } from '@/components/Themed';
 import ScreenHeader, { ACCENT } from '@/components/ScreenHeader';
-import { trip } from '@/lib/trip';
+import { deriveDna, intake } from '@/lib/intake';
 
-const LABELS: [keyof typeof trip.dna, string][] = [
+const LABELS: [keyof ReturnType<typeof deriveDna>, string][] = [
   ['culture', '문화'],
   ['food', '음식'],
   ['nature', '자연'],
@@ -13,20 +13,21 @@ const LABELS: [keyof typeof trip.dna, string][] = [
 ];
 
 export default function DnaScreen() {
+  const dna = deriveDna(intake.styles);
   return (
     <ScrollView contentContainerStyle={styles.body}>
-      <ScreenHeader eyebrow="STEP 2 · TRAVELLER DNA" title="이게 당신의 여행 스타일이에요" />
+      <ScreenHeader eyebrow="STEP 2 · TRAVELLER DNA" title="이게 당신의 여행 스타일이에요" lede={`선택하신 "${intake.styles.join(', ')}"를 바탕으로 만들었어요.`} />
       {LABELS.map(([key, label]) => (
         <View key={key} style={styles.row}>
           <Text style={styles.label}>{label}</Text>
           <RNView style={styles.track}>
-            <RNView style={[styles.fill, { width: `${trip.dna[key]}%` }]} />
+            <RNView style={[styles.fill, { width: `${dna[key]}%` }]} />
           </RNView>
-          <Text style={styles.value}>{trip.dna[key]}</Text>
+          <Text style={styles.value}>{dna[key]}</Text>
         </View>
       ))}
-      <Pressable style={styles.btn} onPress={() => router.push('/proposal')}>
-        <Text style={styles.btnText}>맞아요, 여행 만들어줘 →</Text>
+      <Pressable style={styles.btn} onPress={() => router.push('/considerations')}>
+        <Text style={styles.btnText}>맞아요, 다음으로 →</Text>
       </Pressable>
     </ScrollView>
   );

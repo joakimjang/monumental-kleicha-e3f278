@@ -2,12 +2,13 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, TextInput } from 'react-native';
 import { Text, View } from '@/components/Themed';
 import ScreenHeader, { ACCENT } from '@/components/ScreenHeader';
-import { trip, won } from '@/lib/trip';
+import { cartItems, cartSelected } from '@/lib/cart';
+import { won } from '@/lib/trip';
 
 // TODO: wire to a real payment provider (e.g. the booking partner's checkout
 // or a PG) — this screen takes no real card input and charges nothing.
 export default function PaymentScreen() {
-  const selected = trip.products.filter((p) => p.selected);
+  const selected = cartItems.filter((_, i) => cartSelected[i]);
   const total = selected.reduce((s, p) => s + p.price, 0);
 
   return (

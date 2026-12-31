@@ -31,6 +31,11 @@ export const trip = {
   nights: { istanbul1: 3, cappadocia: 3, antalya: 2, istanbul2: 1 },
   matchScore: 94,
   why: '역사와 음식을 좋아하시고 느긋한 여행을 원하셔서, 문화·미식 중심으로 짜고 격한 활동은 뺐어요.',
+  itineraryOptions: [
+    { id: 0, title: '추천 일정 1 · 균형형', blurb: 'Istanbul 3박 · Cappadocia 3박 · Antalya 2박 · Istanbul 1박. 문화와 휴식을 고루 섞었어요.', price: 1_840_000 },
+    { id: 1, title: '추천 일정 2 · 휴양 강화형', blurb: 'Istanbul 2박 · Cappadocia 3박 · Antalya 4박. 리조트에서 쉬는 시간을 늘렸어요.', price: 1_960_000 },
+    { id: 2, title: '추천 일정 3 · 문화 집중형', blurb: 'Istanbul 5박 · Cappadocia 3박 · Antalya 1박. 역사 유적과 박물관 위주로 짰어요.', price: 1_760_000 },
+  ],
   dna: { culture: 90, food: 92, nature: 55, adventure: 30, relaxation: 85 },
   dnaMatch: [
     { icon: '📜', trait: '문화', score: 90, text: '이스탄불에 3박을 배치해 톱카프 궁전, 아야소피아, 그랜드 바자르 같은 역사 콘텐츠를 충분히 즐기실 수 있게 했어요.' },
